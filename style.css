@@ -1,0 +1,332 @@
+/* Google Fonts - 和風フォントの読み込みを想定 */
+/* @import url('https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&display=swap'); */
+
+body {
+    font-family: 'Sawarabi Mincho', serif, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F8F8F0; /* 象牙色 (アイボリー系) */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background-color: #FFFFFF; /* 純白 */
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    border: 3px solid #E0DED7;
+}
+
+h1 {
+    color: #6D0019;
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    border-bottom: 2px solid #E0DED7;
+    padding-bottom: 10px;
+}
+
+/* 結果表示欄 (.result-area) のマージンと線を調整 */
+.result-area {
+    margin-bottom: 0; 
+    min-height: 120px;
+    position: relative;
+    padding-top: 10px;
+    border-bottom: none; 
+}
+
+p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+/* 入力領域 (.input-area) のパディングとマージンを調整 */
+.input-area {
+    margin: 5px 0 10px 0; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px; 
+    padding-top: 5px; 
+}
+
+.input-keypad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0; 
+}
+
+/* 説明テキスト (.input-instruction) のマージンを調整 */
+.input-instruction {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 5px; 
+    width: 100%;
+}
+
+.input-display-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0; 
+}
+
+#birthdate-display {
+    width: 90%;
+    max-width: 250px;
+    padding: 15px;
+    font-size: 1.5em;
+    text-align: center;
+    border: 2px solid #B0B0B0; 
+    border-radius: 8px;
+    background-color: #FDFDFD;
+    cursor: default;
+    color: #333;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* テンキーパッドのスタイル */
+.keypad {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 250px; 
+    gap: 10px;
+    margin-top: 10px; 
+}
+
+.key-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.keypad button.keypad-button {
+    flex-grow: 1;
+    padding: 20px 0;
+    font-size: 1.5em;
+    font-weight: 900;
+    background-color: #E6E6E6;
+    color: #333;
+    border: 2px solid #B0B0B0;
+    border-radius: 8px;
+    box-shadow: 0 4px #B0B0B0;
+    cursor: pointer;
+    transition: background-color 0.1s, transform 0.1s, box-shadow 0.1s;
+    flex-basis: 30%;
+}
+
+.keypad button.keypad-button:hover {
+    background-color: #D6D6D6;
+}
+
+.keypad button.keypad-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 #B0B0B0;
+}
+
+.keypad button.control-key {
+    background-color: #F8D8DC; 
+    color: #6D0019; 
+    border: 2px solid #CC99A0;
+    box-shadow: 0 4px #CC99A0;
+}
+.keypad button.control-key:hover {
+    background-color: #F5C5C9;
+}
+
+
+/* 右側ブロック: ボタン群 */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    gap: 40px; 
+    width: 220px; 
+    flex-shrink: 0;
+    padding-top: 40px; 
+}
+
+/* おみくじを引くボタン（大きく） */
+.draw-button {
+    padding: 30px 10px;
+    font-size: 1.5em; 
+    width: 100%; 
+    background-color: #A00; 
+    color: white;
+    border: 3px solid #6D0019; 
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 900;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 6px #6D0019; 
+}
+
+.draw-button:hover {
+    background-color: #C00; 
+}
+
+.draw-button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 #6D0019;
+}
+
+/* リセットボタン */
+.clear-button {
+    background-color: #696969;
+    color: white;
+    border: 3px solid #444;
+    box-shadow: 0 4px #444;
+    font-size: 1.1em;
+    padding: 15px 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.clear-button:hover {
+    background-color: #777;
+}
+.clear-button:active {
+    transform: translateY(4px); 
+    box-shadow: 0 0 #444;
+}
+
+/* === 結果表示のスタイル === */
+.loading-text {
+    font-size: 1.4em;
+    color: #888;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.result-text {
+    font-size: 4em; 
+    font-weight: 900;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; 
+    line-height: 1.2;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.result-message {
+    font-size: 1.3em;
+    font-weight: 500;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+/* 結果別スタイルとアニメーション */
+.result-text.大吉 { 
+    color: #FF69B4; 
+    font-size: 5em;
+    animation: bounce 0.5s ease-in-out 3, glow 1s infinite alternate; 
+}
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.great-luck) {
+    background-color: #FFF0F5; 
+    color: #CC3333;
+    font-weight: bold;
+    border: 2px solid #FF69B4;
+}
+.result-text.中吉, .result-text.吉, .result-text.小吉 { 
+    color: #008040;
+} 
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.mid-luck),
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.minor-luck) {
+    background-color: #E8F5E9;
+    color: #008040;
+    border: 1px solid #008040;
+}
+
+/* エラー時のスタイル */
+.result-text.エラー {
+    color: #999999; 
+    font-size: 2.5em; /* 小さめに表示 */
+}
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.error-luck) {
+    background-color: #FAFAFA;
+    color: #696969;
+    font-weight: normal;
+    border: 1px solid #CCCCCC;
+}
+
+
+.result-text.凶, .result-text.大凶 {
+    color: #696969;
+}
+.result-text.worst-luck {
+    animation: shake 0.3s ease-in-out 3; 
+}
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.bad-luck),
+.result-message:not([style*="opacity: 0"]):has(~ .result-text.worst-luck) {
+    background-color: #F0F0F0;
+    color: #696969;
+    font-weight: normal;
+    border: 1px dashed #696969;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #FFD700; } 
+    to { text-shadow: 0 0 20px #FFD700, 0 0 30px #FFC0CB; } 
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* スマホ対応（縦長表示時にレイアウトを縦に戻す） */
+@media (max-width: 650px) {
+    .container {
+        padding: 20px;
+    }
+    .input-area {
+        flex-direction: column; 
+        gap: 20px;
+        align-items: center;
+    }
+    .button-group {
+        width: 100%;
+        max-width: 350px;
+        flex-direction: row; 
+        justify-content: space-around;
+        gap: 20px;
+        padding-top: 0;
+    }
+    .draw-button, .clear-button {
+        width: 45%; 
+        max-width: none;
+        padding: 15px 10px;
+        font-size: 1.2em;
+        box-shadow: 0 4px #6D0019;
+    }
+    .draw-button:active {
+        transform: translateY(4px); 
+        box-shadow: 0 0 #6D0019;
+    }
+    .clear-button:active {
+        transform: translateY(4px); 
+        box-shadow: 0 0 #444;
+    }
+}
