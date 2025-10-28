@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日替わりおみくじ ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>日替わりおみくじ ⛩️</h1>
+        
+        <div id="result-area" class="result-area">
+            <p id="omikuji-loading" class="loading-text" style="display:none;">運命を測定中...</p>
+            <p id="omikuji-result" class="result-text"></p>
+            <p id="omikuji-message" class="result-message"></p>
+        </div>
+        
+        
+        <div class="input-area">
+            
+            <div class="input-keypad-container">
+                <p class="input-instruction">あなたの生年月日(YYYYMMDD)を入力してください。</p>
+                
+                <div class="input-display-wrapper">
+                    <input type="text" id="birthdate-display" maxlength="8" readonly placeholder="YYYYMMDD" value="20010511">
+                </div>
+
+                <div id="keypad" class="keypad">
+                    <div class="key-row">
+                        <button class="keypad-button" onclick="inputKey('1')">1</button>
+                        <button class="keypad-button" onclick="inputKey('2')">2</button>
+                        <button class="keypad-button" onclick="inputKey('3')">3</button>
+                    </div>
+                    <div class="key-row">
+                        <button class="keypad-button" onclick="inputKey('4')">4</button>
+                        <button class="keypad-button" onclick="inputKey('5')">5</button>
+                        <button class="keypad-button" onclick="inputKey('6')">6</button>
+                    </div>
+                    <div class="key-row">
+                        <button class="keypad-button" onclick="inputKey('7')">7</button>
+                        <button class="keypad-button" onclick="inputKey('8')">8</button>
+                        <button class="keypad-button" onclick="inputKey('9')">9</button>
+                    </div>
+                    <div class="key-row">
+                        <button class="keypad-button control-key" onclick="deleteKey()">DEL</button> 
+                        <button class="keypad-button" onclick="inputKey('0')">0</button>
+                        <button class="keypad-button control-key" onclick="clearInput()">C</button> 
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="draw-button" onclick="drawOmikuji()">おみくじを引く</button>
+                <button class="clear-button" onclick="clearResults()">リセット</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
